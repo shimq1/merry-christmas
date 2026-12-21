@@ -1,0 +1,7 @@
+# 원본 사진/영상은 올리지 않음 (웹용은 photos/web/)
+photos/*
+!photos/web/
+for_you_Christmas.py
+
+# 스크린샷 등 기타 파일
+image.png
