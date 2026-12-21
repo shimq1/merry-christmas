@@ -158,7 +158,7 @@ body.quake .scene.on{animation:quake .4s}
 
 /* ── s7 end ── */
 #s7 h1{font-family:var(--pen);font-weight:400;font-size:clamp(50px,13vw,92px);line-height:1.02;text-align:center;text-shadow:0 0 34px rgba(255,120,160,.6);cursor:default}
-#s7 h1 span{color:var(--blush)}
+#s7 h1 #endName{color:var(--blush)}
 #endD{font-family:var(--mono);color:var(--gold);letter-spacing:.08em;margin-top:18px;font-size:clamp(14px,3.8vw,17px)}
 .endsub{margin-top:22px;text-align:center;line-height:1.9;color:#e5d9ee;font-size:15px}
 #replay{margin-top:30px}
@@ -185,7 +185,7 @@ body.quake .scene.on{animation:quake .4s}
     <div class="term-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>for_you_Christmas.py — winter</span></div>
     <div id="term"></div>
   </div>
-  <p class="hint" id="startHint">아무 키나 누르거나 화면을 터치해줘 · 🎧 소리를 켜면 더 좋아</p>
+  <p class="hint" id="startHint" data-t="s0.hint"></p>
 </section>
 
 <!-- 1 · 봉투 -->
@@ -195,41 +195,41 @@ body.quake .scene.on{animation:quake .4s}
     <div class="env-letter"><p class="t" id="envTo"></p><p class="big" id="envLine"></p><p class="f" id="envFrom"></p></div>
     <div class="env-pocket"></div>
     <div class="env-addr" id="envAddr"></div>
-    <div class="env-post">SEOUL<br>2026.12.25<br>♥</div>
+    <div class="env-post" data-t="s1.postmark"></div>
     <div class="env-stamp"><svg viewBox="0 0 40 48"><rect width="40" height="48" fill="#2b2a5e"/><circle cx="20" cy="19" r="9" fill="none" stroke="#fff" stroke-width="1.2" opacity=".35"/><g stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M20 9v20M11.3 14l17.4 10M11.3 24l17.4-10"/></g><text x="20" y="42" fill="#ffb3c6" font-size="7" text-anchor="middle" font-family="monospace">2026</text></svg></div>
     <div class="env-flap"></div>
     <button class="seal" id="seal" aria-label="편지 열기">♥&#xFE0E;</button>
   </div>
-  <p class="hint" id="envHint" style="margin-top:36px">빨간 밀랍 도장을 눌러봐</p>
+  <p class="hint" id="envHint" style="margin-top:36px" data-t="s1.hint"></p>
 </section>
 
 <!-- 2 · 성에 낀 창문 -->
 <section class="scene" id="s2">
-  <p class="cap top" id="wCap">창문에 성에가 잔뜩 꼈네.</p>
+  <p class="cap top" id="wCap" data-t="s2.cap"></p>
   <div class="win" id="win"><canvas id="street"></canvas><canvas id="frost"></canvas><div class="mull"></div></div>
-  <p class="hint gone" id="winHint" style="margin-top:40px">손가락으로 창문을 문질러봐</p>
+  <p class="hint gone" id="winHint" style="margin-top:40px" data-t="s2.hint"></p>
 </section>
 
 <!-- 3 · 스노우볼 -->
 <section class="scene" id="s3">
   <canvas id="globe" class="full"></canvas>
   <p class="cap top" id="gCap"></p>
-  <div class="bottom"><p class="cap" id="gSub"></p><p class="hint gone" id="gHint">스노우볼을 흔들어봐 · 드래그하거나 폰을 흔들어도 돼</p></div>
+  <div class="bottom"><p class="cap" id="gSub"></p><p class="hint gone" id="gHint" data-t="s3.hint"></p></div>
 </section>
 
 <!-- 4 · 별자리 -->
 <section class="scene" id="s4">
   <canvas id="sky" class="full"></canvas>
   <p class="cap top" id="sCap"></p>
-  <div class="bottom"><p class="sub2" id="sSub"></p><p class="hint" id="sHint">반짝이는 별을 순서대로 눌러봐</p></div>
-  <div class="card-wrap" id="cardWrap"><div class="card"><div class="media" id="cardMedia" hidden><img id="cardImg" alt="" hidden><video id="cardVid" muted loop playsinline preload="none" hidden></video><span class="snd" id="cardSnd" hidden>🔇 탭하면 소리</span></div><p class="d" id="cardDate"></p><h3 id="cardTitle"></h3><p class="b" id="cardBody"></p><button id="cardBtn">계속 ✦</button></div></div>
+  <div class="bottom"><p class="sub2" id="sSub"></p><p class="hint" id="sHint" data-t="s4.hint"></p></div>
+  <div class="card-wrap" id="cardWrap"><div class="card"><div class="media" id="cardMedia" hidden><img id="cardImg" alt="" hidden><video id="cardVid" muted loop playsinline preload="none" hidden></video><span class="snd" id="cardSnd" hidden></span></div><p class="d" id="cardDate"></p><h3 id="cardTitle"></h3><p class="b" id="cardBody"></p><button id="cardBtn"></button></div></div>
 </section>
 
 <!-- 5 · LP + 편지 -->
 <section class="scene" id="s5">
   <p class="cap small" id="lCap"></p>
   <div class="lp-wrap"><canvas id="lp"></canvas><div class="paper" id="paper"><div id="lt"><span id="ltText"></span><span class="pcaret" id="pcaret"></span></div></div></div>
-  <p class="hint" id="lHint">톤암(오른쪽 위 바늘)을 레코드 위로 옮겨줘 · 레코드를 눌러도 돼</p>
+  <p class="hint" id="lHint" data-t="s5.hint"></p>
 </section>
 
 <!-- 6 · 타임캡슐 + 약속 -->
@@ -250,27 +250,27 @@ body.quake .scene.on{animation:quake .4s}
       <rect x="82" y="81" width="36" height="29" rx="6" fill="url(#cL)" stroke="#b07a1f" stroke-width="1.2"/>
       <circle cx="100" cy="93" r="3.6" fill="#6b4316"/><rect x="98.4" y="94" width="3.2" height="8" rx="1.2" fill="#6b4316"/>
     </svg>
-    <p class="ttl" id="capTitle">내년 크리스마스에 열리는 편지</p>
+    <p class="ttl" id="capTitle"></p>
     <p class="cd" id="cd"></p>
-    <p class="sub" id="capSub">그때도 우리, 같이 열자.</p>
+    <p class="sub" id="capSub" data-t="s6.capSub"></p>
   </div>
   <div class="promise">
-    <p class="ptext" id="pText">새끼손가락 대신, 꾹 눌러서 약속 도장<small>하트를 길게 눌러줘</small></p>
+    <p class="ptext" id="pText"><span data-t="s6.promise"></span><small data-t="s6.promiseHint"></small></p>
     <div class="pzone">
       <button class="pbtn" id="pbtn" aria-label="약속 도장 길게 누르기"><svg viewBox="0 0 116 116"><circle cx="58" cy="58" r="54" class="track"/><circle cx="58" cy="58" r="54" class="ring" id="pring"/></svg><span class="h">♥&#xFE0E;</span></button>
-      <div class="stamp" id="stamp"><b>약속</b><small id="stampDate"></small></div>
+      <div class="stamp" id="stamp"><b data-t="s6.stamp"></b><small id="stampDate"></small></div>
     </div>
-    <button class="ghost" id="certBtn" hidden>약속 증서 저장하기 ↓</button>
+    <button class="ghost" id="certBtn" hidden data-t="s6.certBtn"></button>
   </div>
-  <div class="card-wrap" id="flWrap"><div class="paper fl"><div id="flText"></div><button class="ghost dark" id="flClose">닫기</button></div></div>
+  <div class="card-wrap" id="flWrap"><div class="paper fl"><div id="flText"></div><button class="ghost dark" id="flClose" data-t="s6.close"></button></div></div>
 </section>
 
 <!-- 7 · 엔딩 -->
 <section class="scene" id="s7">
-  <h1 class="rise" id="endTitle">Merry Christmas,<br><span id="endName"></span></h1>
+  <h1 class="rise" id="endTitle"><span data-t="s7.title"></span><br><span id="endName"></span></h1>
   <p class="rise d2" id="endD"></p>
-  <p class="rise d3 endsub">끝! 재밌게 봤으면 좋겠다.</p>
-  <button class="ghost rise d4" id="replay">처음부터 다시 보기</button>
+  <p class="rise d3 endsub" data-t="s7.sub"></p>
+  <button class="ghost rise d4" id="replay" data-t="s7.replay"></button>
   <p class="rise d5 tiny" id="eggHint"></p>
 </section>
 
@@ -282,77 +282,12 @@ body.quake .scene.on{animation:quake .4s}
   <b>타임캡슐 편지 인코더</b>
   <textarea id="encIn" placeholder="1년 뒤의 누나에게 쓰는 편지를 여기에"></textarea>
   <button id="encGo">인코딩 ↓</button>
-  <textarea id="encOut" readonly placeholder="결과를 복사해서 FUTURE_LETTER 에 붙여넣기"></textarea>
+  <textarea id="encOut" readonly placeholder="결과를 복사해서 texts.js 의 future 에 붙여넣기"></textarea>
 </div>
 
+<!-- ✏️ 화면에 나오는 글은 전부 texts.js 에서 고쳐 -->
+<script src="texts.js"></script>
 <script>
-// ══ ✏️ 여기만 고치면 돼 ══════════════════════════════════════════════
-const TO_NAME   = "진아누나";      // 받는 사람 (봉투·편지·엔딩 등에 쓰이는 이름)
-const TO_CALL   = "누나";          // 부를 때 ("밖을 봐, 누나.")
-const TO_EN     = "jina";          // 영문 (이스터에그 키워드 · 파일명)
-const FROM_NAME = "규원";          // 보내는 사람
-const FROM_EN   = "gyuwon";
-const START_DATE = "2026-06-02";   // 사귀기 시작한 날 — D+ 계산
-
-const CONFIG = {
-  LOCK_UNTIL: "2026-12-25T00:00",  // 이 시각 전엔 카운트다운만 보여줌. 규원이 미리보기: 주소 뒤에 ?preview
-  ENVELOPE_LINE: "내 보답 선물이야<br>재밌게 봐줘!",
-  ENVELOPE_FROM: "사랑해 ♥  From. 규원",
-  GLOBE_PLAQUE: "JINA'S TREE · 2026",
-
-  // 별자리: 별 하나 = 추억 하나 (순서대로 이어져서 하트가 됨). D+는 날짜로 자동 계산돼.
-  // photo: 같은 폴더에 사진을 넣고 "photos/0602.jpg" 처럼 적으면 카드에 사진이 떠.
-  MEMORIES: [
-    { date: "2026-06-02", title: "우리의 첫날", text: "✏️ 이날 기억나는 장면 하나를 적어줘.", photo: "" },
-    { date: "2026-06-03", title: "첫 데이트", text: "밤 한강, 꽃다발이랑 작은 램프 하나.", photo: "photos/web/260603.jpg" },
-    { date: "2026-07-08", title: "강아지 카페", text: "강아지들 진짜 컸다.\n누나는 더 신나 보였고.", photo: "photos/web/260708.jpg" },
-    { date: "2026-08-12", title: "부산 여행", text: "광안대교 보면서 먹은 컵라면.\n김치랑 육개장.", photo: "photos/web/260812.jpg" },
-    { date: "2026-09-05", title: "한강 불꽃축제", text: "같이 본 불꽃.", photo: "photos/web/260905.mp4", poster: "photos/web/260905_poster.jpg" },
-    { date: "2026-09-09", title: "100일 데이트", text: "꽃다발이 두 개였던 100일.", photo: "photos/web/260909.jpg" },
-    { date: "2026-10-02", title: "할로윈 롯데월드", text: "분장하고 롯데월드.\n폴라로이드에 남은 우리.", photo: "photos/web/261002.jpg", pos: "center 80%" },
-    { date: "2026-11-14", title: "누나가 트리를 보내준 날", text: "✏️ (날짜 확인!) 코딩 처음 배운 누나가 만든 트리가 까만 화면에서 자라나는 걸 봤을 때…", photo: "" },
-    { date: "2026-12-18", title: "D+200", text: "✏️", photo: "" },
-    { date: "2026-12-25", title: "우리의 첫 크리스마스", text: "그리고 오늘. 메리 크리스마스!", photo: "" },
-  ],
-
-  // LP를 틀면 한 글자씩 써지는 편지. ✏️ 줄은 꼭 네 말로 바꿔줘!
-  LETTER: [
-    `To. ${TO_NAME}`,
-    "",
-    "누나가 보내준 트리 잘 받았어.",
-    "진짜 깜짝 놀랐어.",
-    "",
-    "코딩 처음 배우는 누나가",
-    "내가 알려준 걸로 이걸 직접 만들었다는 게",
-    "제일 감동이었어.",
-    "클로드랑 같이 붙잡고 열심히 만들었을 생각하니까",
-    "괜히 웃음이 나더라.",
-    "",
-    "크리스마스랑 재즈 좋아하는 거 기억해 줘서 고마워.",
-    "그래서 나도 보답으로 하나 만들어봤어.",
-    "",
-    "저번에 전화로 노래 틀어줬던 거 생각나서",
-    "이번엔 내가 틀어봤어.",
-    "",
-    "✏️ (여기는 규원이만 쓸 수 있는 이야기 —",
-    "✏️  누나의 어떤 점이 좋은지, 요즘 언제 고마웠는지,",
-    "✏️  처음 만났을 때 어떤 마음이었는지)",
-    "",
-    "내년 크리스마스에도, 그 다음에도 같이 보내자.",
-    "",
-    "사랑해.",
-    `From. ${FROM_NAME}`,
-  ],
-
-  // 타임캡슐: 이 시각이 지나야 열림. 내용은 ?encode 로 인코딩해서 "b64:..." 형태로 넣으면 소스를 봐도 바로 안 읽혀.
-  FUTURE_DATE: "2027-12-25T00:00",
-  FUTURE_LETTER: "✏️ 1년 뒤의 누나에게 쓰는 편지가 여기 들어가.",
-
-  // 약속 증서 문구
-  PROMISE_LINES: ["규원과 진아누나는", "내년 크리스마스에도,", "그 다음 크리스마스에도", "함께하기로 약속합니다."],
-};
-// ═══════════════════════════════════════════════════════════════════
-
 (() => {
 'use strict';
 const TAU = Math.PI * 2;
@@ -365,6 +300,12 @@ const pad = n => String(n).padStart(2, '0');
 const HEART = '♥︎';
 const HC = ['#ff6e95', '#ffb3c6', '#ff8fab', '#ffd1dc', '#ff4d6d'];
 const Q = new URLSearchParams(location.search);
+// texts.js 글의 {to} {from} 같은 자리를 채워서 돌려줌
+const NAMES = { to: TO_NAME, call: TO_CALL, from: FROM_NAME, toEn: TO_EN, fromEn: FROM_EN };
+function say(s, vars){ const v = Object.assign({}, NAMES, vars); return String(s).replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m); }
+const txtBlock = s => String(s).replace(/^\s*\n/, '').replace(/\s+$/, '');   // `백틱` 글 앞뒤 빈 줄 정리
+document.querySelectorAll('[data-t]').forEach(el => { el.innerHTML = say(el.dataset.t.split('.').reduce((o, k) => o[k], TEXT)); });
+document.title = say(TEXT.title);
 let T = 0;            // 전체 경과 시간(초)
 let cur = -1;
 
@@ -613,7 +554,7 @@ function go(i){
 
 // ══ 0 · 터미널 ═══════════════════════════════════════════════════════
 const PROMPT = `${FROM_EN}@winter:~$ `;
-const LOCK = CONFIG.LOCK_UNTIL && !Q.has('preview') ? new Date(CONFIG.LOCK_UNTIL) : null;
+const LOCK = LOCK_UNTIL && !Q.has('preview') ? new Date(LOCK_UNTIL) : null;
 const locked = () => LOCK && Date.now() < LOCK.getTime();
 const JUMP = Q.has('scene') ? clamp(parseInt(Q.get('scene'), 10) || 1, 1, 7) : null;
 
@@ -627,7 +568,7 @@ const S0 = {
       const d = LOCK - Date.now();
       if (d <= 0){ clearInterval(this.lk); this.idle(); return; }
       const s = Math.floor(d / 1000), dd = Math.floor(s / 86400), hh = Math.floor(s % 86400 / 3600), mm = Math.floor(s % 3600 / 60), ss = s % 60;
-      $('#term').innerHTML = `<div><span class="p">${PROMPT}</span>open for_${TO_EN}.html</div><div class="pk">error: 아직 못 열어 :)</div><div>&nbsp;</div><div>열리기까지 <span class="y">${dd}일 ${pad(hh)}:${pad(mm)}:${pad(ss)}</span></div><div class="dim">${LOCK.getMonth() + 1}월 ${LOCK.getDate()}일 ${LOCK.getHours()}시에 열려. 그때 다시 와줘!</div><div>&nbsp;</div><div><span class="p">${PROMPT}</span><span class="caret"></span></div>`;
+      $('#term').innerHTML = `<div><span class="p">${PROMPT}</span>open for_${TO_EN}.html</div><div class="pk">${say(TEXT.lock.error)}</div><div>&nbsp;</div><div>${say(TEXT.lock.countdown, { time: `<span class="y">${dd}일 ${pad(hh)}:${pad(mm)}:${pad(ss)}</span>` })}</div><div class="dim">${say(TEXT.lock.come, { month: LOCK.getMonth() + 1, date: LOCK.getDate(), hour: LOCK.getHours() })}</div><div>&nbsp;</div><div><span class="p">${PROMPT}</span><span class="caret"></span></div>`;
     };
     up(); this.lk = setInterval(up, 1000);
   },
@@ -648,20 +589,20 @@ const S0 = {
     const out = async (text, cls) => { const d = line(cls); await type(d, text, 70, false); };
     await this.wait(700);
     await cmd('python for_you_Christmas.py');
-    { const d = line('y'); d.insertBefore(document.createTextNode('  트리가 자라는 중 '), caret); const bar = document.createElement('span'); d.insertBefore(bar, caret);
+    { const d = line('y'); d.insertBefore(document.createTextNode(say(TEXT.s0.growing)), caret); const bar = document.createElement('span'); d.insertBefore(bar, caret);
       for (let i = 0; i <= 16; i++){ bar.textContent = '[' + '█'.repeat(i) + '·'.repeat(16 - i) + '] ' + Math.round(i / 16 * 100) + '%'; await this.wait(75); } }
-    await out('  ♥ 하트 토퍼 등장 — 두근두근', 'pk');
-    await out(`  ✓ 편지 수신 완료 — From. ${TO_NAME}`, 'ok');
+    await out(say(TEXT.s0.topper), 'pk');
+    await out(say(TEXT.s0.received), 'ok');
     await this.wait(1100);
-    await cmd('echo "잘 받았어. 진짜 감동이었어."');
-    await out('잘 받았어. 진짜 감동이었어.');
+    await cmd(`echo "${say(TEXT.s0.say1)}"`);
+    await out(say(TEXT.s0.say1));
     await this.wait(800);
-    await cmd('echo "코딩 왕초보가 이걸 만들었다고?"');
-    await out('코딩 왕초보가 이걸 만들었다고?');
-    await out('  ✓ 선생님 감동 +100', 'y');
+    await cmd(`echo "${say(TEXT.s0.say2)}"`);
+    await out(say(TEXT.s0.say2));
+    if (TEXT.s0.say2After) await out(say(TEXT.s0.say2After), 'y');
     await this.wait(900);
-    await cmd('echo "그래서 이번엔 내 차례야."');
-    await out('그래서 이번엔 내 차례야.', 'pk');
+    await cmd(`echo "${say(TEXT.s0.say3)}"`);
+    await out(say(TEXT.s0.say3), 'pk');
     await this.wait(1000);
     await cmd(`open for_${TO_EN}.html --with-love`);
     await this.wait(600);
@@ -671,10 +612,10 @@ const S0 = {
 S0.el.addEventListener('pointerdown', () => S0.begin());
 
 // ══ 1 · 봉투 ═════════════════════════════════════════════════════════
-$('#envTo').textContent = `To. ${TO_NAME}`;
-$('#envLine').innerHTML = CONFIG.ENVELOPE_LINE;
-$('#envFrom').textContent = CONFIG.ENVELOPE_FROM;
-$('#envAddr').innerHTML = `To. ${TO_NAME}<small>from. ${FROM_NAME}</small>`;
+$('#envTo').innerHTML = say(TEXT.s1.to);
+$('#envLine').innerHTML = say(TEXT.s1.line);
+$('#envFrom').innerHTML = say(TEXT.s1.from);
+$('#envAddr').innerHTML = `${say(TEXT.s1.addrTo)}<small>${say(TEXT.s1.addrFrom)}</small>`;
 const S1 = {
   el: $('#s1'), opened: false,
   enter(){ FX.set(0.35); },
@@ -682,7 +623,7 @@ const S1 = {
     if (this.opened) return; this.opened = true; AU.init();
     $('#env').classList.add('open'); $('#envHint').classList.add('gone');
     AU.thump(0.25); AU.arp([72, 76, 79, 84, 88], 0.13, 0.15);
-    markDone(1, '다음 →', 2900);
+    markDone(1, TEXT.next, 2900);
   },
 };
 $('#seal').addEventListener('click', () => S1.open());
@@ -782,8 +723,8 @@ const S2 = {
   },
   reveal(){
     this.done = true; this.fv.style.opacity = 0; this.fv.style.pointerEvents = 'none'; $('#winHint').classList.add('gone');
-    setCap('#wCap', '오, 밖에 눈 온다.'); AU.arp([67, 72, 76, 79], 0.2, 0.13); AU.wind(true, 1.4);
-    markDone(2, '다음 →', 3600);
+    setCap('#wCap', say(TEXT.s2.revealed)); AU.arp([67, 72, 76, 79], 0.2, 0.13); AU.wind(true, 1.4);
+    markDone(2, TEXT.next, 3600);
   },
   frame(dt){
     const x = this.sctx, { w, h } = this, gy = h * .8, lx = w * .64;
@@ -907,7 +848,7 @@ let TREE = null;
 
 const S3 = {
   el: $('#s3'), inited: false, tg: 0, ang: 0, ox: 0, oy: 0, vx: 0, vy: 0, drag: false, parts: [], turb: 0, shakeSum: 0, stage: 0, lastJ: 0, moved: 0,
-  enter(){ FX.set(0); AU.wind(true, .5); if (!this.inited) this.init(); if (this.stage === 0) setCap('#gCap', '누나가 만들어준 그 트리야.'); },
+  enter(){ FX.set(0); AU.wind(true, .5); if (!this.inited) this.init(); if (this.stage === 0) setCap('#gCap', say(TEXT.s3.cap1)); },
   init(){
     this.inited = true; if (!TREE) TREE = buildTree(); this.cv = $('#globe'); this.resize();
     for (let i = 0; i < 170; i++) this.parts.push(this.newPart(i));
@@ -1038,9 +979,9 @@ const S3 = {
       const gy = this.ground(p.x); if (p.y > gy && p.vy >= 0){ p.y = gy; p.vy = 0; p.vx = 0; if (this.turb < 0.35) p.settled = true; }
     }
     this.turb *= Math.exp(-0.5 * dt);
-    if (this.stage === 0 && this.tg > GTL.topper + 1.6){ this.stage = 1; setCap('#gCap', '스노우볼에 넣어봤어.'); $('#gHint').classList.remove('gone'); }
+    if (this.stage === 0 && this.tg > GTL.topper + 1.6){ this.stage = 1; setCap('#gCap', say(TEXT.s3.cap2)); $('#gHint').classList.remove('gone'); }
     if (this.stage === 1 && this.shakeSum > 2.2){ this.stage = 2; this.st = T; }
-    if (this.stage === 2 && T - this.st > 3){ this.stage = 3; setCap('#gCap', '진짜 고마워.'); setCap('#gSub', '마음속에 계속 간직할게.'); $('#gHint').classList.add('gone'); markDone(3, '다음 →', 2600); }
+    if (this.stage === 2 && T - this.st > 3){ this.stage = 3; setCap('#gCap', say(TEXT.s3.cap3)); setCap('#gSub', say(TEXT.s3.sub3)); $('#gHint').classList.add('gone'); markDone(3, TEXT.next, 2600); }
     this.draw();
   },
   draw(){
@@ -1073,7 +1014,7 @@ const S3 = {
     const pw = .7 * R, ph2 = .13 * R, py = by + .2 * R;
     g = c.createLinearGradient(0, py, 0, py + ph2); g.addColorStop(0, '#ffe7a3'); g.addColorStop(1, '#c99a3c'); c.fillStyle = g; c.fillRect(-pw / 2, py, pw, ph2);
     c.strokeStyle = 'rgba(90,55,10,.5)'; c.lineWidth = 1; c.strokeRect(-pw / 2 + 3, py + 3, pw - 6, ph2 - 6);
-    c.fillStyle = '#5a3a12'; c.font = `700 ${(R * .052).toFixed(1)}px "Gowun Batang", serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(CONFIG.GLOBE_PLAQUE, 0, py + ph2 / 2 + 1);
+    c.fillStyle = '#5a3a12'; c.font = `700 ${(R * .052).toFixed(1)}px "Gowun Batang", serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(say(TEXT.s3.plaque), 0, py + ph2 / 2 + 1);
     c.restore();
   },
 };
@@ -1082,9 +1023,9 @@ const S3 = {
 const STAR_NOTES = [67, 69, 67, 64, 67, 69, 67, 64, 74, 74, 71, 72, 72, 67];   // Silent Night 첫 소절 (LP에서 다시 들림)
 const S4 = {
   el: $('#s4'), inited: false, lit: 0, cardOpen: false, done: false, fin: 0, shoot: [], nextShoot: 4,
-  enter(){ FX.set(0); AU.wind(false); if (!this.inited) this.init(); if (this.lit === 0) setCap('#sCap', '우리 추억 모아봤어.'); },
+  enter(){ FX.set(0); AU.wind(false); if (!this.inited) this.init(); if (this.lit === 0) setCap('#sCap', say(TEXT.s4.cap)); },
   init(){
-    this.inited = true; this.cv = $('#sky'); this.M = CONFIG.MEMORIES; this.N = this.M.length;
+    this.inited = true; this.cv = $('#sky'); this.M = TEXT.s4.memories.map(m => Object.assign({}, m, { title: say(m.title), text: say(m.text) })); this.N = this.M.length;
     this.segs = new Array(this.N).fill(0); this.litT = new Array(this.N).fill(-1);
     const rnd = mulberry32(5); this.bg = [];
     for (let i = 0; i < 280; i++) this.bg.push({ x: rnd(), y: rnd() * .86, r: Math.pow(rnd(), 3) * 1.6 + .3, sp: .5 + rnd() * 2.5, ph: rnd() * TAU, c: rnd() < .15 ? '255,214,170' : (rnd() < .2 ? '190,205,255' : '255,255,255') });
@@ -1137,11 +1078,11 @@ const S4 = {
     box.hidden = !m.photo; img.hidden = !m.photo || isVid; vid.hidden = snd.hidden = !isVid;
     if (m.photo && !isVid){ img.onerror = () => { box.hidden = true; }; img.style.objectPosition = m.pos || ''; img.src = m.photo; }
     if (isVid){
-      vid.muted = true; snd.textContent = '🔇 탭하면 소리'; vid.poster = m.poster || ''; vid.style.objectPosition = m.pos || '';
+      vid.muted = true; snd.textContent = say(TEXT.s4.tapSound); vid.poster = m.poster || ''; vid.style.objectPosition = m.pos || '';
       vid.onerror = () => { box.hidden = true; }; vid.src = m.photo; vid.play().catch(() => {});
-      vid.onclick = () => { if (AU.muted) return; vid.muted = !vid.muted; snd.textContent = vid.muted ? '🔇 탭하면 소리' : '🔊'; vid.play().catch(() => {}); };
+      vid.onclick = () => { if (AU.muted) return; vid.muted = !vid.muted; snd.textContent = vid.muted ? say(TEXT.s4.tapSound) : '🔊'; vid.play().catch(() => {}); };
     }
-    $('#cardBtn').textContent = i === this.N - 1 ? '완성 ✦' : '계속 ✦';
+    $('#cardBtn').textContent = say(i === this.N - 1 ? TEXT.s4.btnLast : TEXT.s4.btn);
     this.cardOpen = true; $('#cardWrap').classList.add('on');
   },
   closeCard(){
@@ -1153,10 +1094,10 @@ const S4 = {
     this.done = true; this.fin = T; AU.arp([72, 76, 79, 83, 86, 91], .18, .14);
     for (let k = 0; k < 3; k++) setTimeout(() => this.spawnShoot(), 1200 + k * 700);
     setTimeout(() => {
-      setCap('#sCap', `${parseDate(START_DATE).getMonth() + 1}월 ${parseDate(START_DATE).getDate()}일부터 오늘까지`);
-      $('#sHint').classList.add('gone'); $('#sSub').innerHTML = `D+${todayN()} · 앞으로도 잘 부탁해 :)`;
+      setCap('#sCap', say(TEXT.s4.endCap, { month: parseDate(START_DATE).getMonth() + 1, date: parseDate(START_DATE).getDate() }));
+      $('#sHint').classList.add('gone'); $('#sSub').innerHTML = say(TEXT.s4.endSub, { n: todayN() });
     }, 1800);
-    markDone(4, '다음 →', 5200);
+    markDone(4, TEXT.next, 5200);
   },
   spawnShoot(){ const w = this.w, h = this.h; this.shoot.push({ x: Math.random() * w * .6, y: Math.random() * h * .25, vx: w * (.5 + Math.random() * .3), vy: h * (.15 + Math.random() * .1), life: 1 }); },
   drawStar(x, y, s, a){
@@ -1215,7 +1156,7 @@ const S5 = {
   REST: 1.53, PLAY0: 1.86, PLAYMAX: 2.22,
   enter(){ FX.set(.12); AU.wind(false); if (!this.inited) this.init(); },
   init(){
-    this.inited = true; this.cv = $('#lp'); this.chars = Array.from(CONFIG.LETTER.join('\n')); this.txt = $('#ltText');
+    this.inited = true; this.cv = $('#lp'); this.chars = Array.from(say(txtBlock(TEXT.s5.letter))); this.txt = $('#ltText');
     this.resize();
     const cv = this.cv, pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
     cv.addEventListener('pointerdown', e => {
@@ -1234,10 +1175,10 @@ const S5 = {
   drop(){
     this.state = 'play'; this.playing = true; this.playT = T; AU.init(); AU.crackle(true); AU.thump(.12);
     setTimeout(() => { if (this.playing) JAZZ.start(); }, 700);
-    $('#lHint').innerHTML = `♪ Silent Night — jazz waltz, for ${TO_NAME}`;
-    setCap('#lCap', '이번엔 내가 노래 틀어줄게.');
+    $('#lHint').innerHTML = say(TEXT.s5.playing);
+    setCap('#lCap', say(TEXT.s5.cap));
   },
-  stopPlay(){ this.playing = false; this.state = 'rest'; JAZZ.stop(); AU.crackle(false); $('#lHint').innerHTML = '바늘을 다시 올리면 이어서 써져'; },
+  stopPlay(){ this.playing = false; this.state = 'rest'; JAZZ.stop(); AU.crackle(false); $('#lHint').innerHTML = say(TEXT.s5.paused); },
   makeRecord(){
     const S = this.S, D = Math.max(64, Math.round(S * .74 * DPR)), m = document.createElement('canvas'); m.width = m.height = D;
     const x = m.getContext('2d'), r = D / 2; x.translate(r, r);
@@ -1252,9 +1193,9 @@ const S5 = {
     x.font = `${(lr * .1).toFixed(1)}px "JetBrains Mono", monospace`; x.fillText(`arr. ${FROM_EN}`, 0, -lr * .66); x.fillText('SIDE A · 33⅓ RPM · 2026', 0, lr * .7);
     x.font = `700 ${(lr * .19).toFixed(1)}px "Gowun Batang", serif`; x.fillText('Silent Night', 0, -lr * .38);
     x.font = `${(lr * .27).toFixed(1)}px "Nanum Pen Script", cursive`;
-    const lfit = Math.min(1, lr * 1.45 / x.measureText(`for ${TO_NAME} ♥`).width);   // 라벨 밖으로 안 나가게
+    const lfit = Math.min(1, lr * 1.45 / x.measureText(say(TEXT.s5.label)).width);   // 라벨 밖으로 안 나가게
     if (lfit < 1) x.font = `${(lr * .27 * lfit).toFixed(1)}px "Nanum Pen Script", cursive`;
-    x.fillText(`for ${TO_NAME} ♥`, 0, lr * .4);
+    x.fillText(say(TEXT.s5.label), 0, lr * .4);
     x.fillStyle = '#2a1a20'; x.beginPath(); x.arc(0, 0, lr * .07, 0, TAU); x.fill();
     this.rec = m;
   },
@@ -1270,7 +1211,7 @@ const S5 = {
       while (this.acc >= 1 && this.typed < this.chars.length){ const ch = this.chars[this.typed++]; this.acc -= ch === '\n' ? 7 : 1; changed = true; }
       if (changed){
         this.txt.textContent = this.chars.slice(0, this.typed).join(''); const p = $('#paper'); p.scrollTop = p.scrollHeight;
-        if (this.typed >= this.chars.length && !this.done){ this.done = true; $('#pcaret').classList.add('gone'); setTimeout(() => $('#lHint').classList.add('gone'), 2000); markDone(5, '다음 →', 2500); }
+        if (this.typed >= this.chars.length && !this.done){ this.done = true; $('#pcaret').classList.add('gone'); setTimeout(() => $('#lHint').classList.add('gone'), 2000); markDone(5, TEXT.next, 2500); }
       }
     }
     this.draw();
@@ -1316,10 +1257,10 @@ const S6 = {
   el: $('#s6'), inited: false, held: 0, holding: false, promised: false, beatT: 0,
   enter(){ FX.set(.25); if (!this.inited) this.init(); this.tickCD(); this.cdTimer = setInterval(() => this.tickCD(), 1000); },
   leave(){ clearInterval(this.cdTimer); },
-  unlocked(){ return Date.now() >= new Date(CONFIG.FUTURE_DATE).getTime(); },
+  unlocked(){ return Date.now() >= new Date(FUTURE_DATE).getTime(); },
   init(){
-    this.inited = true; const fd = new Date(CONFIG.FUTURE_DATE);
-    $('#capTitle').textContent = `${fd.getFullYear()}년 ${fd.getMonth() + 1}월 ${fd.getDate()}일에 열리는 편지`;
+    this.inited = true; const fd = new Date(FUTURE_DATE);
+    $('#capTitle').textContent = say(TEXT.s6.capTitle, { year: fd.getFullYear(), month: fd.getMonth() + 1, date: fd.getDate() });
     $('#capSvg').addEventListener('click', () => this.tapCapsule());
     $('#flClose').addEventListener('click', () => $('#flWrap').classList.remove('on'));
     const btn = $('#pbtn');
@@ -1332,14 +1273,14 @@ const S6 = {
     $('#certBtn').addEventListener('click', () => this.cert());
   },
   tickCD(){
-    if (this.unlocked()){ $('#cd').textContent = '이제 열 수 있어 — 눌러봐 ♥'; $('#capSvg').classList.add('open'); return; }
-    const s = Math.floor((new Date(CONFIG.FUTURE_DATE) - Date.now()) / 1000), d = Math.floor(s / 86400);
+    if (this.unlocked()){ $('#cd').textContent = say(TEXT.s6.canOpen); $('#capSvg').classList.add('open'); return; }
+    const s = Math.floor((new Date(FUTURE_DATE) - Date.now()) / 1000), d = Math.floor(s / 86400);
     $('#cd').textContent = `D-${d} · ${pad(Math.floor(s % 86400 / 3600))}:${pad(Math.floor(s % 3600 / 60))}:${pad(s % 60)}`;
   },
   tapCapsule(){
     AU.init(); const svg = $('#capSvg');
-    if (!this.unlocked()){ svg.classList.remove('shake'); void svg.getBBox(); svg.classList.add('shake'); AU.bell(55, 0, .1); toast('아직이야 :) 1년만 기다려줘'); return; }
-    const t = CONFIG.FUTURE_LETTER; $('#flText').textContent = t.startsWith('b64:') ? b64d(t) : t;
+    if (!this.unlocked()){ svg.classList.remove('shake'); void svg.getBBox(); svg.classList.add('shake'); AU.bell(55, 0, .1); toast(say(TEXT.s6.notYet)); return; }
+    const t = txtBlock(TEXT.s6.future); $('#flText').textContent = say(t.startsWith('b64:') ? b64d(t) : t);
     $('#flWrap').classList.add('on'); AU.arp([72, 76, 79, 84], .15, .14);
   },
   complete(){
@@ -1348,9 +1289,9 @@ const S6 = {
     setTimeout(() => { document.body.classList.add('quake'); AU.thump(.7); const r = $('#pbtn').getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, 60); if (navigator.vibrate) navigator.vibrate([60, 40, 120]); }, 300);
     setTimeout(() => document.body.classList.remove('quake'), 800);
     setTimeout(() => AU.arp([60, 64, 67, 71, 74, 79], .1, .16), 500);
-    $('#pText').innerHTML = '약속했다. ♥<small>내년에도, 그 다음에도.</small>';
+    $('#pText').innerHTML = `${say(TEXT.s6.promised)}<small>${say(TEXT.s6.promisedSub)}</small>`;
     setTimeout(() => { $('#certBtn').hidden = false; }, 1400);
-    markDone(6, '다음 →', 2800);
+    markDone(6, TEXT.next, 2800);
   },
   frame(dt){
     if (this.promised) return;
@@ -1370,17 +1311,17 @@ const S6 = {
     const flake = (cx, cy, r) => { x.save(); x.translate(cx, cy); x.strokeStyle = 'rgba(217,70,111,.5)'; x.lineWidth = 3; x.lineCap = 'round'; for (let k = 0; k < 6; k++){ x.rotate(Math.PI / 3); x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -r); x.moveTo(0, -r * .55); x.lineTo(-r * .25, -r * .75); x.moveTo(0, -r * .55); x.lineTo(r * .25, -r * .75); x.stroke(); } x.restore(); };
     flake(140, 140, 36); flake(W - 140, 140, 36); flake(140, H - 140, 36); flake(W - 140, H - 140, 36);
     x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-    x.fillStyle = '#c2416b'; x.font = '700 72px "Gowun Batang", serif'; x.fillText('크리스마스 약속 증서', W / 2, 260);
+    x.fillStyle = '#c2416b'; x.font = '700 72px "Gowun Batang", serif'; x.fillText(say(TEXT.s6.certTitle), W / 2, 260);
     x.fillStyle = '#b0738a'; x.font = '28px "JetBrains Mono", monospace'; x.fillText('CERTIFICATE OF PROMISE · 2026', W / 2, 318);
     x.fillStyle = '#4a2e3a'; x.font = '72px "Nanum Pen Script", cursive';
-    CONFIG.PROMISE_LINES.forEach((l, i) => x.fillText(l, W / 2, 480 + i * 100));
+    TEXT.s6.certLines.forEach((l, i) => x.fillText(say(l), W / 2, 480 + i * 100));
     x.font = '38px "Gowun Batang", serif'; x.fillStyle = '#7a4a58'; x.fillText(`${fmtDate(new Date())}  ·  D+${todayN()}`, W / 2, 960);
     x.font = '68px "Nanum Pen Script", cursive'; x.fillStyle = '#c2416b'; x.fillText(`${FROM_NAME}   ♥   ${TO_NAME}`, W / 2, 1080);
     x.save(); x.translate(W - 250, 1130); x.rotate(-.22); x.strokeStyle = 'rgba(214,40,63,.85)'; x.fillStyle = 'rgba(214,40,63,.85)';
     x.lineWidth = 8; x.beginPath(); x.arc(0, 0, 100, 0, TAU); x.stroke(); x.lineWidth = 3; x.beginPath(); x.arc(0, 0, 84, 0, TAU); x.stroke();
-    x.font = '700 60px "Gowun Batang", serif'; x.fillText('약속', 0, 14); x.font = '24px "JetBrains Mono", monospace'; x.fillText('2026 ♥', 0, 54); x.restore();
+    x.font = '700 60px "Gowun Batang", serif'; x.fillText(say(TEXT.s6.stamp), 0, 14); x.font = '24px "JetBrains Mono", monospace'; x.fillText('2026 ♥', 0, 54); x.restore();
     const a = document.createElement('a'); a.download = `promise_${FROM_EN}_${TO_EN}.png`; a.href = cv.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove();
-    toast('약속 증서를 저장했어 ♥');
+    toast(say(TEXT.s6.certSaved));
   },
 };
 
@@ -1391,14 +1332,14 @@ const S7 = {
     FX.set(1, true); $('#endName').textContent = TO_NAME;
     const now = new Date(), xmas = now.getMonth() === 11 && now.getDate() >= 24 && now.getDate() <= 26, k = now.getFullYear() - 2025;
     const nth = k === 1 ? '첫' : (['', '', '두 번째', '세 번째', '네 번째', '다섯 번째'][k] || `${k}번째`);
-    $('#endD').textContent = `D+${todayN()}` + (xmas && k >= 1 ? ` · 우리의 ${nth} 크리스마스` : '');
-    $('#eggHint').textContent = matchMedia('(hover: hover)').matches ? `p.s. 키보드로 ${TO_EN} 를 쳐봐 ♥` : 'p.s. 제목을 다섯 번 눌러봐 ♥';
+    $('#endD').textContent = `D+${todayN()}` + (xmas && k >= 1 ? say(TEXT.s7.xmas, { nth }) : '');
+    $('#eggHint').textContent = say(matchMedia('(hover: hover)').matches ? TEXT.s7.eggHintPC : TEXT.s7.eggHintPhone);
   },
 };
 $('#replay').addEventListener('click', () => location.reload());
 $('#endTitle').addEventListener('click', () => { if (++S7.taps % 5 === 0) egg(); });
 
-function egg(){ FX.rain = 4; AU.init(); AU.arp(STAR_NOTES.slice(0, 8).map(n => n + 12), .16, .12); toast(`♥ ${TO_NAME} 발견! 오늘도 사랑해`); }
+function egg(){ FX.rain = 4; AU.init(); AU.arp(STAR_NOTES.slice(0, 8).map(n => n + 12), .16, .12); toast(say(TEXT.s7.egg)); }
 let eggBuf = '';
 addEventListener('keydown', e => {
   if (cur === 0){ S0.begin(); return; }
@@ -1440,8 +1381,8 @@ if (Q.has('direct') && JUMP && !locked()){   // 테스트용: ?scene=3&direct&ff
 requestAnimationFrame(loop);
 
 console.log('%c♥', 'font-size:64px;color:#ff6e95');
-console.log(`%c${TO_CALL}, 개발자 도구까지 찾아 들어왔어?\n내 코딩 수업 제대로 들었네 ♥  — ${FROM_NAME} 선생님`, 'font-size:14px;color:#ffb3c6');
-console.log('%c(타임캡슐 편지는 소스 뒤져서 보면 반칙이야 :P)', 'color:#9b8eab');
+console.log('%c' + say(TEXT.console1), 'font-size:14px;color:#ffb3c6');
+console.log('%c' + say(TEXT.console2), 'color:#9b8eab');
 })();
 </script>
 </body>
