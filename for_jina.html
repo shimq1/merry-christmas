@@ -1292,7 +1292,7 @@ const S5 = {
       if (Math.abs(this.th - this.target) < .004){ this.th = this.target; if (this.target >= this.PLAY0) this.drop(); else this.state = 'rest'; }
     }
     if (this.state === 'play') this.th = Math.min(this.PLAYMAX, this.th + dt * .0011);
-    this.rs += ((this.playing ? 3.49 : 0) - this.rs) * Math.min(1, dt * (this.playing ? 1.2 : .8)); this.rot += this.rs * dt;
+    this.rs += ((this.playing ? (+TEXT.s5.recordRpm || 33.3) * TAU / 60 : 0) - this.rs) * Math.min(1, dt * (this.playing ? 1.2 : .8)); this.rot += this.rs * dt;
     if (this.playing && T - this.playT > 2 && this.typed < this.chars.length){
       this.acc += dt * (+TEXT.s5.typingSpeed || 13); let changed = false;
       while (this.acc >= 1 && this.typed < this.chars.length){ const ch = this.chars[this.typed++]; this.acc -= ch === '\n' ? 7 : 1; changed = true; }

@@ -114,6 +114,7 @@ const TEXT = {
     playingFallback: "♪ Silent Night — jazz waltz, for {to}",
     label: "for {to} ♥",   // 레코드 가운데 라벨
     typingSpeed: 18,       // 편지 글씨 속도 (1초에 나오는 글자 수, 처음엔 13)
+    recordRpm: 24,         // 레코드 도는 속도 (1분에 몇 바퀴, 처음엔 33.3)
 
     // LP를 틀면 한 글자씩 써지는 편지. ✏️ 줄은 꼭 네 말로 바꿔줘!
     letter: `
