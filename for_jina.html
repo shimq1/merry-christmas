@@ -296,7 +296,7 @@ body.quake .scene.on{animation:quake .4s}
 </div>
 
 <!-- ✏️ 화면에 나오는 글은 전부 texts.js 에서 고쳐 -->
-<script src="texts.js"></script>
+<script>document.write('<script src="texts.js?t=' + Date.now() + '"><\/script>');</script>   <!-- 고친 글이 바로 보이게 매번 새로 불러옴 (브라우저 캐시 무시) -->
 <script>
 (() => {
 'use strict';
@@ -312,7 +312,7 @@ const HC = ['#ff6e95', '#ffb3c6', '#ff8fab', '#ffd1dc', '#ff4d6d'];
 const Q = new URLSearchParams(location.search);
 // texts.js 글의 {to} {from} 같은 자리를 채워서 돌려줌
 const NAMES = { to: TO_NAME, call: TO_CALL, from: FROM_NAME, toEn: TO_EN, fromEn: FROM_EN };
-function say(s, vars){ const v = Object.assign({}, NAMES, vars); return String(s).replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m); }
+function say(s, vars){ if (s == null) return ''; const v = Object.assign({}, NAMES, vars); return String(s).replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m); }
 const txtBlock = s => String(s).replace(/^\s*\n/, '').replace(/\s+$/, '');   // `백틱` 글 앞뒤 빈 줄 정리
 document.querySelectorAll('[data-t]').forEach(el => { el.innerHTML = say(el.dataset.t.split('.').reduce((o, k) => o[k], TEXT)); });
 document.title = say(TEXT.title);
