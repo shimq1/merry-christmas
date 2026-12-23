@@ -102,6 +102,7 @@ button{font:inherit;color:inherit}
 .card-wrap.on .card{transform:none}
 .card .media{position:relative;margin-bottom:14px}
 .card img,.card video{width:100%;max-height:min(50vh,34vh + 60px);object-fit:cover;border-radius:8px;display:block;background:#1a1218}
+.card canvas{width:100%;height:min(50vh,34vh + 60px);border-radius:8px;display:block;background:#07050d}
 .card .snd{position:absolute;right:8px;bottom:8px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;pointer-events:none}
 .card .d{font-family:var(--mono);font-size:12px;color:#b0738a;letter-spacing:.05em}
 .card h3{font-family:var(--pen);font-size:34px;font-weight:400;color:#c2416b;margin:4px 0 8px;line-height:1.1}
@@ -222,7 +223,7 @@ body.quake .scene.on{animation:quake .4s}
   <canvas id="sky" class="full"></canvas>
   <p class="cap top" id="sCap"></p>
   <div class="bottom"><p class="sub2" id="sSub"></p><p class="hint" id="sHint" data-t="s4.hint"></p></div>
-  <div class="card-wrap" id="cardWrap"><div class="card"><div class="media" id="cardMedia" hidden><img id="cardImg" alt="" hidden><video id="cardVid" muted loop playsinline preload="none" hidden></video><span class="snd" id="cardSnd" hidden></span></div><p class="d" id="cardDate"></p><h3 id="cardTitle"></h3><p class="b" id="cardBody"></p><button id="cardBtn"></button></div></div>
+  <div class="card-wrap" id="cardWrap"><div class="card"><div class="media" id="cardMedia" hidden><img id="cardImg" alt="" hidden><video id="cardVid" muted loop playsinline preload="none" hidden></video><canvas id="cardTree" hidden></canvas><span class="snd" id="cardSnd" hidden></span></div><p class="d" id="cardDate"></p><h3 id="cardTitle"></h3><p class="b" id="cardBody"></p><button id="cardBtn"></button></div></div>
 </section>
 
 <!-- 5 · LP + 편지 -->
@@ -1019,6 +1020,28 @@ const S3 = {
   },
 };
 
+// 추억 카드 사진 칸에 들어가는 트리 (photo: "tree"). 스노우볼 트리 코드를 그대로 빌려 씀
+const MT = {
+  put: S3.put, topper: S3.topper, renderTree: S3.renderTree, on: false, tg: 0, ang: 0,
+  open(cv){ if (!TREE) TREE = buildTree(); this.cv = cv; this.tg = 0; this.ang = 0; this.on = true; this.resize(); this.draw(); },
+  close(){ this.on = false; },
+  resize(){
+    const cv = this.cv, w = Math.max(1, cv.clientWidth), h = Math.max(1, cv.clientHeight);   // 카드가 확대되는 중이라 transform 영향 없는 크기로
+    cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR); this.ctx = cv.getContext('2d'); this.ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const a = this.a = { w, h }; this.w = w; this.h = h;
+    const R = this.R = Math.min(a.w * .78, a.h * .64); this.cx = a.w / 2; this.cy = a.h / 2 + .2 * R;
+    const TH = clamp(Math.round(1.25 * R / 7.2 - 13), 22, 46), sc = Math.max(0.55, TH / 48);
+    const TOP = Math.ceil(8 * sc) + 1, ROWS = TOP + TH + 4, ch = 1.40 * R / ROWS, cw = ch * 9 / 14, HW = Math.round(34 * TH / 48), COLS = 2 * HW + 3;
+    this.g = { TH, sc, TOP, ROWS, ch, cw, HW, COLS, CXc: HW + 1, x0: -COLS * cw / 2, y0: -0.88 * R, font: `700 ${Math.max(5, ch * 1.12).toFixed(1)}px "JetBrains Mono", Consolas, monospace` };
+    const N = COLS * ROWS; this.zb = new Float32Array(N); this.wi = new Int32Array(N); this.chs = new Array(N).fill(''); this.cls = new Array(N).fill(''); this.glows = [];
+  },
+  frame(dt){ if (!this.g) return; this.tg += dt; this.ang += dt * .45; this.draw(); },
+  draw(){
+    if (!this.g) return; const c = this.ctx; c.fillStyle = '#07050d'; c.fillRect(0, 0, this.w, this.h);
+    c.save(); c.translate(this.cx, this.cy); this.renderTree(c); c.restore();
+  },
+};
+
 // ══ 4 · 우리의 별자리 ═══════════════════════════════════════════════
 const STAR_NOTES = [67, 69, 67, 64, 67, 69, 67, 64, 74, 74, 71, 72, 72, 67];   // Silent Night 첫 소절 (LP에서 다시 들림)
 const S4 = {
@@ -1074,9 +1097,10 @@ const S4 = {
   openCard(i){
     const m = this.M[i], d = parseDate(m.date);
     $('#cardDate').textContent = `${fmtDate(d)}  ·  D+${dayN(m.date)}`; $('#cardTitle').textContent = m.title; $('#cardBody').textContent = m.text;
-    const box = $('#cardMedia'), img = $('#cardImg'), vid = $('#cardVid'), snd = $('#cardSnd'), isVid = /\.(mp4|webm|mov)$/i.test(m.photo || '');
-    box.hidden = !m.photo; img.hidden = !m.photo || isVid; vid.hidden = snd.hidden = !isVid;
-    if (m.photo && !isVid){ img.onerror = () => { box.hidden = true; }; img.style.objectPosition = m.pos || ''; img.src = m.photo; }
+    const box = $('#cardMedia'), img = $('#cardImg'), vid = $('#cardVid'), snd = $('#cardSnd'), isVid = /\.(mp4|webm|mov)$/i.test(m.photo || ''), isTree = m.photo === 'tree', tc = $('#cardTree');
+    box.hidden = !m.photo; img.hidden = !m.photo || isVid || isTree; vid.hidden = snd.hidden = !isVid; tc.hidden = !isTree;
+    if (isTree) MT.open(tc); else MT.close();
+    if (m.photo && !isVid && !isTree){ img.onerror = () => { box.hidden = true; }; img.style.objectPosition = m.pos || ''; img.src = m.photo; }
     if (isVid){
       vid.muted = true; snd.textContent = say(TEXT.s4.tapSound); vid.poster = m.poster || ''; vid.style.objectPosition = m.pos || '';
       vid.onerror = () => { box.hidden = true; }; vid.src = m.photo; vid.play().catch(() => {});
@@ -1086,7 +1110,7 @@ const S4 = {
     this.cardOpen = true; $('#cardWrap').classList.add('on');
   },
   closeCard(){
-    $('#cardWrap').classList.remove('on'); this.cardOpen = false;
+    $('#cardWrap').classList.remove('on'); this.cardOpen = false; MT.close();
     const vid = $('#cardVid'); if (!vid.hidden){ vid.pause(); vid.muted = true; }
     if (this.lit >= this.N && !this.done) this.finale();
   },
@@ -1113,6 +1137,7 @@ const S4 = {
     c.beginPath(); for (let k = 0; k <= n; k++){ const [x, y] = this.hp(t0 + span * k / n); k ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); c.restore();
   },
   frame(dt){
+    if (MT.on) MT.frame(dt);
     const c = this.ctx, { w, h } = this;
     if (!this.sky){ const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#03050f'); g.addColorStop(.55, '#0d0b24'); g.addColorStop(1, '#2a1438'); this.sky = g; }
     c.fillStyle = this.sky; c.fillRect(0, 0, w, h); c.drawImage(this.milky, 0, 0, w, h);
