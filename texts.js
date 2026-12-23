@@ -127,25 +127,49 @@ To. {to}
 내가 알려준 걸로 이걸 직접 만들었다는 게
 제일 감동이었어..
 클로드랑 같이 열심히 만들었을 생각하니까
-괜히 웃음이 나더라.
+너무 감동이어서 괜히 웃음이 나더라.
 
 크리스마스랑 재즈 좋아하는 거 기억해 줘서 고마워.
 나 생각해서 이런 선물 만들어준 것도 정말 고마워.
-기억에 오래 남을 것 같아.
+기억에 오래 남을 것 같아. 진심으로.
 
 이 기억을 오래 간직하고 싶기도 하고,
 보답하고 싶어서 하나 만들어봤어.
 
 저번에 누나가 전화로 노래 틀어줬던 거 생각나서
 이번엔 내가 틀어봤어.
+내가 누나한테 편지 쓸 때 마다 듣는 노래인
+"사랑하기 때문에" 라는 노래야.
 
-✏️ (여기는 규원이만 쓸 수 있는 이야기 —
-✏️  누나의 어떤 점이 좋은지, 요즘 언제 고마웠는지,
-✏️  처음 만났을 때 어떤 마음이었는지)
 
-내년 크리스마스에도, 그 다음에도 같이 보내자.
+나는 누나의 이런 자상함과 다정함이 너무 좋아.
+늘 말하지만, 누나를 사랑하지 않을 수가 없어.
+이렇게 좋은 사람이 나를 좋아해줘서 하루하루가 감사해.
+나도 누나에게 더 좋은 사람이 되어야겠다 매일 다짐하고.
 
-사랑해.
+누나에게 정말 고마운 것들이 많아. 내 일상을 돌아보거나 내 주위를 둘러보면,
+누나의 사랑이 스치지 않은 곳이 없어.
+너무나도 좋은 사람이고, 놓치고 싶지 않은 소중한 사람이기에
+나도 누나에게 더 잘해주고 싶은 마음이 계속 드는 것 같아.
+
+우리 앞으로도 계속 서로를 소중히 여기며 사랑하자.
+
+누나에게 좋은 사람이 되어주고픈 마음이 너무 커서 항상 나를 돌아보는 시간을 갖곤 해.
+그렇게 나를 돌아보다 보면, 후회가 되는 행동이나 말들이 너무나도 많더라
+내가 누나에게 상처를 주거나 잘못을 할 때에도
+나를 한 번 더 믿어주고, 기회를 주고, 이해해주고, 용서해주는 누나에게 항상 고마워.
+
+편안해지고 익숙해지며 서로의 삶에 스며드는 와중에도
+소중함을 절대 잊지 않고, 이 모든 것이 당연하지 않음을 새기며 살아갈게.
+
+가장 좋아하는 계절인 겨울을 누나와 보낼 수 있어서 너무 행복하다!
+가장 좋아하는 날인 크리스마스를 누나와 보낼 수 있어서 더욱 더 행복해.
+누나 덕분에 더욱 행복한 크리스마스가 될 것 같아.
+우리 크리스마스 행복하게 보내고, 행복했던 2026년을 잘 마무리 하고, 2027년도 행복하게 잘 살아보자.
+
+그리고 내년 크리스마스에도, 그 다음에도 같이 보내자.
+
+사랑해. 많이 좋아해.
 From. {from}
 `,
   },
@@ -155,19 +179,17 @@ From. {from}
     capTitle: "{year}년 {month}월 {date}일에 열리는 편지",
     capSub: "그때도 우리 같이 열자.",
     canOpen: "이제 열 수 있어 — 눌러봐 ♥",
-    notYet: "아직이야 :) 1년만 기다려줘",
+    notYet: "아직이야! 1년만 기다려줘",
     close: "닫기",
 
-    // FUTURE_DATE 가 지나야 열림.
-    // 소스를 봐도 바로 안 읽히게 하려면: for_jina.html?encode 로 열어서 인코딩한 "b64:..." 를 붙여넣기
-    future: `
-✏️ 1년 뒤의 누나에게 쓰는 편지가 여기 들어가.
-`,
+    // 1년 뒤 편지 (FUTURE_DATE 가 지나야 열림). 소스를 봐도 못 읽게 암호화해 둔 것.
+    // 원문은 future_letter.txt (GitHub 에는 안 올라감). 고치려면 그 파일을 고치고 Claude 한테 다시 변환해 달라고 하기.
+    future: "b64:MeuFhCDrkqTsnZgg7YGs66as7Iqk66eI7Iqk66W8IOuztOuCtOqzoCDsnojsnYQg64iE64KY7JeQ6rKMIOuztOuCtOuKlCDtjrjsp4AuCgrslYjrhZUg64iE64KYPyAyMDI264WEIDEy7JuUIDIz7J287J2YIOq3nOybkOydtOyVvC4K64K064WEIO2BrOumrOyKpOuniOyKpOuKlCDtmZTsnbTtirgg7YGs66as7Iqk66eI7Iqk7JW8PyDqtoHquIjtlZjri6QuCgrsp4DquIgg64iE64KYIOyYhuyXlCDriITqsIAg7J6I7J2E6rmMPwrrgpjsmIDsnLzrqbQg7KCV66eQIOyii+qyoOuLpC4KCuuEiOustCDrhIjrrLQg7Iqs7ZSE6rKg7KeA66eMLi4g66eM7JW9IOuCtOqwgCDsmIbsl5Ag7J6I7KeAIOyViuuLpOuptC4uCuydtCDtjrjsp4Drpbwg7J297J2EIOydvOydgCDsl4bqsqDsp4Drp4wuLgrriITrgpjripQg7KKL7J2AIOyCrOuejOydtOuLiOq5jCDqvK0g7ZaJ67O17ZWcIO2BrOumrOyKpOuniOyKpCDrs7TrgrQhCgrqt7jsuZjrp4wg64iE64KYIOyYhuyXkCDrgrTqsIAg7J6I7J2E6rGw7JW8ISEgKOyVhOuniOuPhC4g7KCc67CcLikKCuyngOq4iOycvOuhnOu2gO2EsCDslb0gMeuFhOqwhCDrjZQg7IKs6reEIOyasOumrOuKlCDslrTrlqQg66qo7Iq17J286rmMCjHrhYTrj5nslYgg66eO7J2AIOy2lOyWteydhCDsjJPquLDrj4Qg7ZWY6rOgIOunjuydtCDri6TtiKzquLDrj4Qg7ZWY6rKg7KeAPwrshJzroZzsl5Ag64yA7ZW0IOuNlCDrp47snbQg7JWM7JWE6rCA6rOgLCDrlYzroaAg7Iuk66ed64+EIO2VmOqzoCwg65WM66GgIOqwkOuPmeuPhCDtlojqsqDsp4AKCjHrhYTsnbTrnbzripQg7Iuc6rCE66eM7YG8LiDslYTri4gg6re4IOydtOyDgeycvOuhnCDrjZQg7IaM7KSR7ZW07KeEIOyasOumrOyYgOycvOuptCDsoovqsqDri6QuCgrsp4DquIjrs7Tri6Trj4Qg642UIOuBiOuBiO2VnCDqtIDqs4TqsIAg65CY7Ja0IOyEnOuhnOulvCDsgqzrnpHsnLzroZwg6rCA65OdIOyxhOybjOyjvOuKlCDqt7jrn7Ag6rSA6rOE7JiA7Jy866m0IOyii+qyoOuEpAoK64KY64qUIOuMgO2VmeybkOyDneydtCDrkJjslrTsnojsnYTquYw/IOy3qOyXheydhCDtlojsnYTquYw/CuuIhOuCmOuKlCDslrTrlqQg7J287J2EIO2VmOqzoCDsnojsnYTquYw/IOq2geq4iO2VnCDqsoPrk6TsnbQg7LC4IOunjuyVhC4K7Ja065WMPyAx64WEIOuSpOydmCDsmrDrpqzripQg7Ja065akIOuqqOyKteydtOyVvD8KCuu2gOuUlCDsp4DquIjsnZgg7IaM7KSR7ZWo7J2EIOyeiuyngCDslYrqs6AsCuyEnOuhnOyXkOqyjCDsg4Hsspgg7KO864qUIOydvCDsl4bsnbQg7KeA64KY6rCEIDHrhYTsnbTquLgg67CU6528LgoK64KY7JmAIO2VqOq7mCDtlbTspJjshJwg64SI66y0IOqzoOuniOybjCDriITrgpguCgox64WEIOuSpOyXkOuPhCDriITrgpjqsIAg7J20IO2OuOyngOulvCDsnb3snYQg7IiYIOyeiOuPhOuhnSDrgrTqsIAg7LWc7ISg7J2EIOuLpO2VtCDriITrgpjrpbwg7IKs656R7ZWg6rKMLgrsoJzrsJwg7Ius6rec7JuQIOydtCDrmKXsnpDsi53snbQg7IKs6rOgIOy5mOyngCDslYrquLguLi4g64iE64KY7ZWc7YWMIOyemO2VtOudvCDsnbTsnpDsi50uIOuIhOuCmCDrhpPsuZjrqbQg64K06rCAIOqwgOunjCDslYgg65GU64ukLi4KCuuCtOuFhCDrv5Ag7JWE64uI6528IOyVnuycvOuhnCDrgrQg7J247IOd7J2YIOuqqOuToCDtgazrpqzsiqTrp4jsiqTsl5Ag64iE64KY6rCAIO2VqOq7mOyYgOycvOuptCDsoovqsqDri6QuCuyasOumrCDsmKTrnpgg67O07J6QCgrsgqzrnpHtlbQuIOunjuydtCDsoovslYTtlbQuIOynhOyLrOydtOyVvC4KCi0g6rec7JuQ7J206rCALg==",
 
-    promise: "새끼손가락 대신, 꾹 눌러서 약속 도장",
+    promise: "새끼손가락 대신, 꾹 눌러서 약속 도장 찍어줘",
     promiseHint: "하트를 길게 눌러줘",
-    promised: "약속했다. ♥",
-    promisedSub: "내년에도, 그 다음에도.",
+    promised: "약속했다 !!♥",
+    promisedSub: "내년도, 그 다음도 함께하자!",
     stamp: "약속",
     certBtn: "약속 증서 저장하기 ↓",
     certTitle: "크리스마스 약속 증서",
@@ -183,7 +205,7 @@ From. {from}
     replay: "처음부터 다시 보기",
     eggHintPC: "p.s. 키보드로 {toEn} 를 쳐봐 ♥",
     eggHintPhone: "p.s. 제목을 다섯 번 눌러봐 ♥",
-    egg: "♥ {to} 발견! 오늘도 사랑해",
+    egg: "♥ 사랑해",
   },
 
   // ── 개발자 도구(F12) 콘솔에 숨겨둔 말 ───────────────────────────────
