@@ -552,6 +552,30 @@ for (let i = 1; i <= 7; i++){ const d = document.createElement('button'); d.setA
 function renderDots(){ dots.classList.toggle('show', cur >= 1); [...dots.children].forEach((d, k) => { d.className = (seen.has(k + 1) ? 'seen' : '') + (cur === k + 1 ? ' cur' : ''); }); }
 $('#mute').addEventListener('click', e => { e.stopPropagation(); AU.setMuted(!AU.muted); $('#mute').classList.toggle('off', AU.muted); YTM.mute(AU.muted); });
 
+// ── 폰에서 효과음 잠금 풀기 ──
+// · 폰 브라우저는 touchend / click / keydown 만 '사용자 동작'으로 인정해서, 그때마다 오디오를 깨움
+// · 아이폰은 무음(진동) 모드면 효과음(Web Audio)이 꺼지므로 오디오 세션을 '재생'으로 바꿈
+//   (iOS 17+ 는 audioSession, 그 이전은 소리 없는 오디오를 반복 재생하는 방법)
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+let silentEl = null;
+function silentWav(){
+  const n = 4000, b = new Uint8Array(44 + n * 2), v = new DataView(b.buffer), w = (o, str) => { for (let i = 0; i < str.length; i++) b[o + i] = str.charCodeAt(i); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 16000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+  let bin = ''; b.forEach(x => { bin += String.fromCharCode(x); }); return 'data:audio/wav;base64,' + btoa(bin);
+}
+function unlockAudio(){
+  try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (_) {}
+  if (IOS && !navigator.audioSession && !silentEl){
+    try { silentEl = new Audio(silentWav()); silentEl.loop = true; silentEl.setAttribute('playsinline', ''); silentEl.play().catch(() => { silentEl = null; }); } catch (_) {}
+  }
+  AU.init();
+  if (AU.ctx && !AU.kicked){   // 아주 짧은 무음을 한 번 틀어서 오디오를 확실히 깨움 (옛 iOS 대비)
+    try { const src = AU.ctx.createBufferSource(); src.buffer = AU.ctx.createBuffer(1, 1, 22050); src.connect(AU.ctx.destination); src.start(0); AU.kicked = true; } catch (_) {}
+  }
+}
+['touchend', 'click', 'keydown'].forEach(ev => addEventListener(ev, unlockAudio, { capture: true, passive: true }));
+
 let SC;
 function go(i){
   if (i === cur || !SC[i]) return;
