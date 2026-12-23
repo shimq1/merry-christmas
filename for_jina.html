@@ -1294,7 +1294,7 @@ const S5 = {
     if (this.state === 'play') this.th = Math.min(this.PLAYMAX, this.th + dt * .0011);
     this.rs += ((this.playing ? 3.49 : 0) - this.rs) * Math.min(1, dt * (this.playing ? 1.2 : .8)); this.rot += this.rs * dt;
     if (this.playing && T - this.playT > 2 && this.typed < this.chars.length){
-      this.acc += dt * 13; let changed = false;
+      this.acc += dt * (+TEXT.s5.typingSpeed || 13); let changed = false;
       while (this.acc >= 1 && this.typed < this.chars.length){ const ch = this.chars[this.typed++]; this.acc -= ch === '\n' ? 7 : 1; changed = true; }
       if (changed){
         this.txt.textContent = this.chars.slice(0, this.typed).join(''); const p = $('#paper'); p.scrollTop = p.scrollHeight;
