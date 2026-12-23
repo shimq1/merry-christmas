@@ -98,10 +98,10 @@ button{font:inherit;color:inherit}
 /* ── s4 sky card ── */
 .card-wrap{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;background:rgba(5,3,10,.5);opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s;padding:16px}
 .card-wrap.on{opacity:1;visibility:visible;transition:opacity .5s}
-.card{width:min(360px,90vw);max-height:80vh;overflow:auto;background:linear-gradient(180deg,#fff8f1,#fde8ee);color:var(--ink);border-radius:14px;padding:22px 22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.5);transform:translateY(14px) scale(.97);transition:transform .5s cubic-bezier(.2,.8,.2,1);user-select:text}
+.card{width:min(360px,90vw);max-height:88vh;overflow:auto;background:linear-gradient(180deg,#fff8f1,#fde8ee);color:var(--ink);border-radius:14px;padding:22px 22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.5);transform:translateY(14px) scale(.97);transition:transform .5s cubic-bezier(.2,.8,.2,1);user-select:text}
 .card-wrap.on .card{transform:none}
 .card .media{position:relative;margin-bottom:14px}
-.card img,.card video{width:100%;max-height:50vh;object-fit:cover;border-radius:8px;display:block;background:#1a1218}
+.card img,.card video{width:100%;max-height:min(50vh,34vh + 60px);object-fit:cover;border-radius:8px;display:block;background:#1a1218}
 .card .snd{position:absolute;right:8px;bottom:8px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;pointer-events:none}
 .card .d{font-family:var(--mono);font-size:12px;color:#b0738a;letter-spacing:.05em}
 .card h3{font-family:var(--pen);font-size:34px;font-weight:400;color:#c2416b;margin:4px 0 8px;line-height:1.1}
